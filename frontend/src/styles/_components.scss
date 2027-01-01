@@ -2549,8 +2549,7 @@
 
   &__markdown {
     padding: $space-5 $space-6;
-    max-height: 600px;
-    overflow-y: auto;
+    overflow-wrap: anywhere;
     color: var(--color-text);
     background: var(--color-bg);
     font-size: 0.9rem;
@@ -2589,6 +2588,10 @@
     }
 
     ul, ol { padding-left: 1.5em; margin: 0 0 0.9em; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    ul ul { list-style: circle; }
+    li > ul, li > ol { margin-bottom: 0; }
     li { margin-bottom: 0.25em; }
 
     blockquote {
@@ -2598,7 +2601,7 @@
       color: var(--color-text-secondary);
     }
 
-    img { max-width: 100%; height: auto; border-radius: $radius-sm; }
+    img { display: inline-block; max-width: 100%; height: auto; vertical-align: middle; border-radius: $radius-sm; }
 
     table {
       border-collapse: collapse;
