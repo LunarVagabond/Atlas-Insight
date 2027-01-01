@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 import AppCard from '../ui/AppCard.vue'
 import AppTabs from '../ui/AppTabs.vue'
 import type { RunResult } from '../../stores/analysis'
@@ -40,11 +41,21 @@ function fileContent(key: string): string | null {
 }
 
 function isMarkdown(key: string): boolean {
-  return key === 'readme'
+  const st = structure.value
+  const paths: Record<string, string | null | undefined> = {
+    readme: readme.value?.filename,
+    license: st?.license_file,
+    contributing: st?.contributing_file,
+    changelog: st?.changelog_file,
+    coc: st?.coc_file,
+    security: st?.security_policy_file,
+  }
+  const path = paths[key]
+  return path ? /\.(md|markdown)$/i.test(path) : key === 'readme'
 }
 
 function renderMarkdown(md: string): string {
-  return marked.parse(md) as string
+  return DOMPurify.sanitize(marked.parse(md, { async: false }))
 }
 
 const readmeQuality = computed(() => readme.value?.quality ?? null)
