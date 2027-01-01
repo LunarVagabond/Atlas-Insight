@@ -1,4 +1,5 @@
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -238,13 +239,14 @@ class TestIssueReadiness:
             'body_excerpt': 'x' * 300 + '\n- [ ] add tests',
             'title': 'Add widget support',
             'comments': 2,
-            'updated_at': '2026-05-01T00:00:00Z',
+            'updated_at': datetime.now(timezone.utc).isoformat(),
             'number': 1,
         }
         score, label, signals = score_issue_readiness(issue, set())
         assert score >= 60
         assert label == 'Clear'
         assert 'Detailed description' in signals
+        assert 'Recently updated' in signals
 
     def test_has_open_pr_reduces_score(self):
         from apps.analysis.contribution_analysis.issue_ops import score_issue_readiness
